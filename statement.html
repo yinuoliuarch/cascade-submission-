@@ -27,7 +27,7 @@
     <p class="brief">Cascade traces how a world no one can visit is read and reread, from a camera’s signal to archives and public discourses, asking why knowledge of a place we cannot reach, passed down from one reading to the next, leans toward what is closest to us: life. Through an archival atlas of Galileo’s images of Europa, two machine-reading tests and a short film, the project finds that this leaning begins in the language around them, using models trained on public language as a stand-in for how that language reads the images, and finding that it reads them as alive.</p>
   </section>
 
-  <section id="b" data-img="img/ht/ht_europa_r.png" data-cap="Europa · render, Cascade poster">
+  <section id="b" data-img="img/rd/europa.png" data-cap="Europa · render, Cascade poster">
     <span class="lbl">b  Project description</span>
     <p>Europa, a moon of Jupiter, may hide an ocean beneath its ice, and that possibility has made it one of the places where we most hope to find life. No one has been there. What we know of it arrived as light, recorded by NASA’s Galileo spacecraft in the late 1990s one 800 × 800 pixel frame at a time and sent across six hundred million kilometers to Earth. From there each image passed through a sequence of readings, entering an archive, then scientific papers, press releases and eventually public stories. Because knowledge of an unreachable place can never be checked against the place itself, each reading relies on the one before it. I call this movement a cascade: knowledge moves downstream and multiplies over decades of rereading, and along the way it tends toward what is closest to us, which is life.</p>
     <p>To understand where this tendency begins, I returned to the beginning of the sequence, the 547 readable frames Galileo sent back before any processing, selection or captioning. NASA’s press releases used fifty of them, and for most people those fifty images are Europa. I wanted to see how the raw frames would be read by someone given no context. Vision–language models make this question testable, since they are trained on large collections of images paired with the words people have written about them and can serve as a stand-in for public language. When asked only to describe the frames, a general model described something living, such as tissue, cells or a leaf, in 144 of the 547 frames. This happened more often the closer the view, and at a similar rate whether or not NASA had published the frame. Without a horizon or a sense of scale, the image offers little information about itself, and the model draws on what is most familiar to it. The result resonates with the larger argument of the project: the tendency toward life appears in the act of reading and is supplied by the language the reader brings.</p>
@@ -36,14 +36,14 @@
     <p>For architecture, Europa is an extreme case of a condition that is becoming common: designing for sites that are known mainly through remote sensing and the descriptions attached to it. Cascade proposes that a site of this kind should be read through the history of its readings before it is designed for. Its outcome is an atlas of readings, an instrument that keeps each image of a site connected to the sequence that produced it, from capture and transmission to selection, caption and machine description. Such an atlas makes visible the expectations already built into a site, and treats each layer of interpretation as a designed decision with authors and consequences. Other worlds are becoming sites in this way long before anyone arrives, and an atlas of readings offers a way to examine what has already been decided about them.</p>
   </section>
 
-  <section id="c" data-img="img/ht/ht_galileo_lime.png" data-cap="Galileo high-gain antenna, never fully opened · render">
+  <section id="c" data-img="img/rd/galileo_lime.jpg" data-cap="Galileo high-gain antenna, never fully opened · render">
     <span class="lbl">c  Computational methods</span>
     <p>The computational work is built around a question of reading: how an image of a place no one can visit is interpreted when it arrives without context. To approach this, I assembled the complete archive of Galileo’s camera images of Europa from NASA’s Planetary Data System. A Python pipeline downloads each frame with its original label, removes failed transmissions, and records the conditions under which it was taken, including date, flyby and the distance that determines how many meters each pixel covers. The frames are then matched against NASA’s press images, so that the archive records which images the public has actually seen.</p>
     <p>Two vision–language models are used as readers of this archive, since they are trained on images paired with public descriptions and can act as a stand-in for public language. In the first test, CLIP compares twenty frames with phrases drawn from historical, scientific, press and fictional writing about Europa while each frame is enlarged step by step, which shows how the reading shifts as the image loses its sense of scale. In the second, a general model, Qwen2.5-VL, describes every frame in response to two neutral prompts. Its answers are coded with fixed word lists under a protocol written before the test was run.</p>
     <p>The main affordance of this workflow is that it connects each interpretation to the physical and institutional history of the image. Because every answer is linked to the frame’s distance and publication record, an impression such as “it looks alive” can be counted and compared against the conditions of observation and NASA’s selection. The models run locally, so every reading can be repeated and inspected. In the Atlas, the same set of images rearranges between views, which allows each result to be seen as another ordering of the same records. In the terms of the Forms of Practice, the computation is primarily mapping and analysing, rests on archiving and recording, and extends into simulating and world-building in the film, which reconstructs the path of the signal from Europa to Earth.</p>
   </section>
 
-  <section id="d" data-img="img/ht/ht_dsn_poster.png" data-cap="Deep Space Network antenna · film study">
+  <section id="d" data-img="img/rd/dsn_poster.jpg" data-cap="Deep Space Network antenna · film study">
     <span class="lbl">d  Design methods</span>
     <p>The approach of the project is critical. Cascade examines how knowledge of a distant world is produced and passed on, and asks who shapes that process and who is responsible for where it leads. It does not aim to solve a problem in the search for life or in science communication. A speculative dimension appears at its edge, in the question of who will own the infrastructure through which other worlds are read.</p>
     <p>Within the Forms of Practice, the project is first investigative and evidentiary. It treats Galileo’s archive as evidence, formulates a claim about where the tendency toward life begins, and tests that claim with a fixed protocol and stated limits. It is also experiential and poetic, since the film and the Atlas present the research through movement, sequence and scale, allowing viewers to sense the distance, delay and ambiguity involved in seeing Europa. In a secondary way it is informational and educational, showing a general audience how an image of an unreachable place is made, selected and described before it reaches them.</p>
@@ -55,7 +55,7 @@
     <figure class="sysimg"><img src="img/system_diagram.svg" alt="System diagram. A, the cascade it studies: Europa, a distant place, read by a sensor (Galileo, 1996–2003), a comparator (papers, models, research), an actuator (press, fiction, conversation) and an environment (attention, funding, the next mission), which loops back to the next sensor, Europa Clipper. B, how the project reads it: sources (Planetary Data System, OpenAlex, NASA press images, public discourse, history archive), processing (Python pipeline, image processing, machine reading, relations) and outputs (Atlas, film, poster, installation). The empty-set sign stands for Europa, the source every record refers to and the one thing no record contains."></figure>
   </section>
 
-  <section id="f" data-img="img/ht/ht_galileo_europa.png" data-cap="Galileo and Europa · film keyframe">
+  <section id="f" data-img="img/rd/galileo_europa.jpg" data-cap="Galileo and Europa · film keyframe">
     <span class="lbl">f  Precedents</span>
     <dl class="refs">
       <dt>Refik Anadol, <em>Archive Dreaming</em> (2017)</dt>
@@ -114,7 +114,7 @@
     <p>Other pages of the Atlas, kept as working tools: <a href="records.html#map">map</a> and <a href="records.html#regions">regions</a> (frames placed on Europa by footprint and by named feature), <a href="fiction.html">Fiction</a> and <a href="voices.html">Voices</a> (the discourse collected around Europa).</p>
   </section>
 
-  <section id="i" data-img="img/ht/ht_dsn_diagram.png" data-cap="Deep Space Network antenna, signal path · film study">
+  <section id="i" data-img="img/rd/dsn_diagram.jpg" data-cap="Deep Space Network antenna, signal path · film study">
     <span class="lbl">i  Data</span>
     <dl class="refs">
       <dt>Galileo SSI images of Europa · NASA Planetary Data System (PDS Imaging Node)</dt>
@@ -138,12 +138,12 @@
     <p class="small">Totals over 547 frames: living 144 · planet or moon 82 · other (surface, landscape) 321.</p>
   </section>
 
-  <section id="j" data-img="img/ht/ht_galileo_r.png" data-cap="Galileo spacecraft · render, Cascade poster">
+  <section id="j" data-img="img/rd/galileo.png" data-cap="Galileo spacecraft · render, Cascade poster">
     <span class="lbl">j  Materials, sensors, algorithms</span>
     <p>The original sensor is Galileo’s Solid State Imager, an 800 × 800 pixel CCD camera, with its onboard tape recorder, low-gain antenna and NASA’s Deep Space Network. The project’s own “sensors” are two pretrained models used as readers: CLIP ViT-B/32 (image–text matching) and Qwen2.5-VL-3B-Instruct (open description), both run locally with greedy decoding. Algorithms: fixed word-list coding, Spearman correlation of reading with log scale, permutation tests for NASA’s selection. Tools: Python, DuckDB, JavaScript (canvas) for the Atlas, Blender for the film and poster. Planned materials for spring: an iPad-controlled projection and printed or 3D-printed Europa surfaces.</p>
   </section>
 
-  <section id="k" data-img="img/ht/ht_dsn_antenna.png" data-cap="Goldstone 70 m antenna · film study">
+  <section id="k" data-img="img/rd/dsn_antenna.jpg" data-cap="Goldstone 70 m antenna · film study">
     <span class="lbl">k  Annotated bibliography</span>
     <dl class="refs">
       <dt>Latour, Bruno. <em>Pandora’s Hope: Essays on the Reality of Science Studies.</em> Harvard University Press, 1999.</dt>
@@ -169,7 +169,7 @@
     </dl>
   </section>
 
-  <section id="l" data-img="img/ht/ht_dsn_antenna.png" data-cap="Goldstone 70 m antenna · film study">
+  <section id="l" data-img="img/rd/dsn_antenna.jpg" data-cap="Goldstone 70 m antenna · film study">
     <span class="lbl">l  Links</span>
     <p>Presentation (as shown at the final review): <a href="https://yinuoliuarch.github.io/cascade/">yinuoliuarch.github.io/cascade</a><br>
     This submission copy: the same Atlas with the text above and at each tour step.<br>
