@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Statement — Cascade: Anatomy of an Elsewhere</title>
 <link rel="stylesheet" href="atlas.css?v=1211a">
-<link rel="stylesheet" href="statement.css?v=1211l">
+<link rel="stylesheet" href="statement.css?v=1211m">
 </head>
 <body>
 <main id="st">
@@ -117,20 +117,18 @@
     </div>
   </section>
 
-  <section id="i">
+    <section id="i" class="wide">
     <span class="lbl">i  Data</span>
-    <dl class="refs">
-      <dt>Galileo SSI images of Europa · NASA Planetary Data System (PDS Imaging Node)</dt>
-      <dd>726 frames recorded 1996–2003; 547 readable after removing failed and partial transmissions. Raw frames with labels (time, target distance, resolution). Provenance: a public US archive, but shaped by the mission’s failures: the stuck antenna meant only a small fraction of planned images were ever returned, so the whole public picture rests on this small set.</dd>
-      <dt>NASA press images · NASA Photojournal / NASA Image Library</dt>
-      <dd>Press releases matched image by image to 50 raw frames (16 re-published since 2013, 34 only in 1997–98); 543 related news items. Politics: these are the agency’s own selections, processed and captioned for attention and support.</dd>
-      <dt>Scientific papers · OpenAlex</dt>
-      <dd>4,346 papers on Europa, with authors, venues and citations. Open, but coverage is uneven outside English-language journals.</dd>
-      <dt>Public discourse and history · collected by hand</dt>
-      <dd>100+ items: news, fiction, film, posters, statements, from 1610 (Galileo’s and Marius’s notes) onward, and the IAU names of Europa’s features (USGS Gazetteer). The selection is mine, and disclosed as such.</dd>
-      <dt>Model outputs · produced by the project</dt>
-      <dd>1,094 answers from Qwen2.5-VL-3B (two per frame) and the CLIP rankings for 20 frames × enlargement steps × 20 phrases. Snippet:</dd>
-    </dl>
+    <div class="dmx" id="dmx">
+      <span></span><span class="ch">collected</span><span class="ch">cleaned</span><span class="ch">linked</span><span class="ch">read</span><span class="ch">shown</span>
+      <a class="rh" href="https://pds-imaging.jpl.nasa.gov/volumes/galileo.html" target="_blank" rel="noopener">Galileo SSI frames</a><i class="c s" data-t="Every file the PDS cumulative index of Galileo’s Jupiter tour logs with target Europa (1996–2002), downloaded with its label.">715</i><i class="c s" data-t="Split exposures merged (715 files into 551 exposures), cropped to the data region, contrast stretched and cut to square tiles; near-empty frames left out.">547</i><i class="c sh" data-t="Matched to NASA press images by pixel features (a CLIP shortlist, then SIFT and RANSAC) and confirmed by eye: 16 re-published since 2013, 34 only in 1997–98.">50</i><i class="c m" data-t="Each frame described twice by Qwen2.5-VL-3B (1,094 answers); 20 frames read by CLIP at seven enlargement steps against 20 phrases.">547</i><i class="c s" data-t="Records: time, flyby, enlargement, groups, reading.">547</i>
+      <a class="rh" href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA press images</a><i class="c s" data-t="Everything NASA’s Image and Video Library returns for “europa”, with captions, dates and credits.">608</i><i class="c s" data-t="Press images kept with their own captions.">543</i><i class="c sh" data-t="The same fifty frames, linked from the raw archive to their published versions.">50</i><i class="c e"></i><i class="c s" data-t="The published frames, masked in blue in the Records.">50</i>
+      <a class="rh" href="https://openalex.org/" target="_blank" rel="noopener">Scientific papers</a><i class="c s" data-t="OpenAlex works returned by queries for Europa, with their references.">8,426</i><i class="c s" data-t="Rules separate Europa the moon from Europe, the myth and asteroids; 436 unclear works set aside for checking.">7,823</i><i class="c s" data-t="Citations between the papers.">41,271</i><i class="c m" data-t="Titles and abstracts embedded with Qwen3-Embedding-0.6B, to place science beside the public voices.">vec</i><i class="c s" data-t="Voices.">•</i>
+      <a class="rh" href="https://wikisource.org/" target="_blank" rel="noopener">History and fiction</a><i class="c sh" data-t="Passages on Jupiter’s moons found on Wikisource in seven languages (439 candidates) and 43 works of fiction.">482</i><i class="c h" data-t="Candidates read, dated and selected by hand.">•</i><i class="c e"></i><i class="c m" data-t="Embedded with the same text model as the papers.">vec</i><i class="c s" data-t="Fiction, Voices.">•</i>
+      <a class="rh" href="https://planetarynames.wr.usgs.gov/" target="_blank" rel="noopener">IAU feature names</a><i class="c s" data-t="Names and coordinates of Europa’s surface features from the USGS Gazetteer of Planetary Nomenclature.">•</i><i class="c e"></i><i class="c s" data-t="Each frame placed on Europa by its footprint and tagged with the named features it covers.">547</i><i class="c e"></i><i class="c s" data-t="Records: map, regions.">•</i>
+    </div>
+    <p class="dmxkey"><i class="c s"></i> script (Yinuo with Claude, Python) <i class="c sh"></i> script, checked by hand <i class="c h"></i> by hand <i class="c m"></i> model <span id="dmxt"></span></p>
+    <p>All of these sources are public, and each carries the choices of whoever produced it. The Galileo archive is shaped by the mission’s failures: with the main antenna stuck, only a small share of the planned images ever reached Earth, so the public picture of Europa rests on this small set. NASA’s press images are the agency’s own selection, processed and captioned to win attention and support. OpenAlex is open but uneven outside English-language journals, and the historical and fictional texts are my own selection, disclosed as such. The model outputs are produced by the project; an excerpt of the answers is shown below.</p>
     <table class="snip">
       <tr><th>frame</th><th>group</th><th>m / px</th><th>reading</th><th>answer (excerpt)</th></tr>
       <tr><td>12E0041</td><td>NASA 1990s</td><td>10</td><td class="g">living</td><td>“an electron microscope (SEM) scan of a surface, possibly a biological sample…”</td></tr>
@@ -217,6 +215,10 @@
   })();
 </script>
 
+<script>
+  (() => { const t = document.getElementById("dmxt");
+    document.querySelectorAll("#dmx i.c[data-t]").forEach(c => { c.addEventListener("mouseenter", () => t.textContent = c.dataset.t); c.addEventListener("mouseleave", () => t.textContent = ""); }); })();
+</script>
 <script>
   // h: the records tour in a frame, driven from here
   (() => {

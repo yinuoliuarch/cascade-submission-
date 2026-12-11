@@ -90,3 +90,20 @@ html, body { overflow: auto; height: auto; }
 #st > section#g, #st > section#h { width: 86vw; margin-left: 7vw; margin-right: 7vw; }
 @media (max-width: 900px) { #st > section#g, #st > section#h, #st > section#e { width: auto; margin: 0 22px; } }
 #st dl.refs dt a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* i: data matrix (rows = sources, columns = stages; fill = who did the step) */
+#st .dmx { display: grid; grid-template-columns: minmax(150px, 1.3fr) repeat(5, 1fr); gap: 6px; margin: 6px 0 12px; align-items: center; }
+#st .dmx .ch { font: 10px/1 "SF Mono", Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); padding-bottom: 4px; }
+#st .dmx .rh { font: 600 10px/1.3 "SF Mono", Menlo, monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+#st i.c { display: flex; align-items: center; justify-content: center; height: 46px; font: 11px/1 "SF Mono", Menlo, monospace; font-style: normal; color: var(--ink); box-sizing: border-box; cursor: default; }
+#st i.c.s { background: #deded8; }
+#st i.c.sh { background: #deded8; outline: 1px solid var(--ink); outline-offset: -1px; }
+#st i.c.h { border: 1px solid var(--ink); }
+#st i.c.m { background: #b8ff2e; }
+#st i.c.e { border: 1px dashed #e0e0da; }
+#st .dmx i.c[data-t]:hover { filter: brightness(.9); }
+#st p.dmxkey { font: 10px/1.6 "SF Mono", Menlo, monospace; letter-spacing: .03em; color: var(--mute); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+#st p.dmxkey i.c { display: inline-block; width: 14px; height: 10px; }
+#st p.dmxkey #dmxt { flex-basis: 100%; color: var(--ink); min-height: 1.6em; font-size: 11px; }
+#st > section#i { width: 86vw; margin-left: 7vw; margin-right: 7vw; }
+#st > section#i > p, #st > section#i table.snip { max-width: 660px; }
+#st > section#i > p.dmxkey { max-width: none; }
