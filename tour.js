@@ -1,7 +1,9 @@
 // Presentation order. ↓ / PageDown = next section, ↑ / PageUp = previous. ← → stay with each page.
 (() => {
+  const DIR = window.TOUR_DIR || "";            // "presentation/" when the tour runs in its own folder (pages use <base href="../">)
+  const FIRST = window.TOUR_FROM || 0;          // the statement's frame starts at the records, never the film
   const SECTIONS = [
-    "film.html",              // 1  film
+    DIR ? "index.html" : "film.html",             // 1  film
     "records.html#time",      // 2  the archive, in the order taken
     "records.html#flyby",     // 3  by flyby; ↓ once: only the 50 frames NASA published stay lit
     "records.html#scale",     // 4  enlargement: the machine changes its mind as the frame grows (CLIP boxes, 20 frames)
@@ -21,11 +23,11 @@
   let cur = here();
   const mark = () => { try { sessionStorage.setItem("tour", cur) } catch (e) {} if (tag) tag.textContent = String(cur + 1).padStart(2, "0") + " / " + SECTIONS.length; };
   function go(i) {
-    if (i < 0 || i >= SECTIONS.length) return;
+    if (i < FIRST || i >= SECTIONS.length) return;
     cur = i; mark();
     const [f, h] = SECTIONS[i].split("#");
     if (f === file() && h) location.hash = h;            // same page: the layout animates
-    else location.href = SECTIONS[i];
+    else location.href = DIR + SECTIONS[i];
   }
   window.tourNext = () => go(here() + 1);
   addEventListener("keydown", e => {
@@ -39,6 +41,7 @@
   addEventListener("hashchange", () => { cur = here(); mark(); });
   let tag = null;
   addEventListener("DOMContentLoaded", () => {
+    if (FIRST) return;                          // no counter inside the statement's frame
     tag = document.createElement("span");
     tag.style.cssText = "position:fixed;right:14px;bottom:10px;z-index:9999;font:10px/1 'SF Mono',Menlo,monospace;letter-spacing:.08em;color:#9a9a93;pointer-events:none";
     document.body.appendChild(tag); mark();

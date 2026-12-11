@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Statement — Cascade: Anatomy of an Elsewhere</title>
 <link rel="stylesheet" href="atlas.css?v=1211a">
-<link rel="stylesheet" href="statement.css?v=1211h">
+<link rel="stylesheet" href="statement.css?v=1211i">
 </head>
 <body>
 <main id="st">
@@ -19,7 +19,7 @@
       <li><a href="#g">g  Sequence of steps</a></li><li><a href="#h">h  Proof of concept</a></li><li><a href="#i">i  Data</a></li>
       <li><a href="#j">j  Materials, sensors, algorithms</a></li><li><a href="#k">k  Annotated bibliography</a></li><li><a href="#l">l  Links</a></li>
     </ol>
-    <a class="go" href="film.html">Start the proof of concept: film, then the records  →</a>
+    <a class="go" href="presentation/">Start the presentation: film, then the records  →</a>
   </header>
 
   <section id="a" data-img="img/myth/brief_halftone.png?v=2" data-cap="Europa carried across the sea · Goltzius workshop, 1615">
@@ -103,14 +103,17 @@
 
   <section id="h" class="wide">
     <span class="lbl">h  Proof of concept</span>
-    <p class="lead">The proof of concept is this website: a working archive of every readable Galileo image of Europa, two machine-reading tests run on it, and the film. Each tour step carries its text in a column at the right (press <kbd>t</kbd> to hide it). <a href="film.html">Start with the film →</a> or go straight to the <a href="records.html#time">records →</a></p>
-    <div class="pics">
-      <figure><img src="img/p2_groups.jpg" alt=""><figcaption>Groups. Qwen2.5-VL reads 144 of 547 frames as living (green), at about the same rate in all three NASA groups.</figcaption></figure>
-      <figure><img src="img/p3_sorted.jpg" alt=""><figcaption>Sorted by reading. Living / earthly surface / planet or moon; the sort is also a sort by distance (closest fifth 48% living, farthest 13%).</figcaption></figure>
-      <figure><img src="img/p4_zoom.jpg" alt=""><figcaption>Close reading. “An aerial photograph of a landscape, possibly taken from an airplane or drone.”</figcaption></figure>
-      <figure><img src="img/p5_final.jpg" alt=""><figcaption>Someone, here, somewhere. NASA’s fifty press frames (blue) fall across all three readings.</figcaption></figure>
+    <p class="lead">The proof of concept is this website, in three parts: the <a href="presentation/">presentation</a> as shown at the final review (the film, then the records tour moved step by step with ↓), the <a href="film/">film</a> on its own, and the <a href="atlas/">Atlas</a>, a working archive of every readable Galileo image of Europa with the two machine-reading tests run on it. The records tour runs in the frame below: click into it and use ↓ and ↑, or the steps underneath.</p>
+    <div class="atl" id="atl">
+      <iframe src="presentation/records.html?frame#time" title="Records tour" loading="lazy"></iframe>
+      <div class="cover">click to operate · ↓ ↑</div>
     </div>
-    <p>Other pages of the Atlas, kept as working tools: <a href="records.html#map">map</a> and <a href="records.html#regions">regions</a> (frames placed on Europa by footprint and by named feature), <a href="fiction.html">Fiction</a> and <a href="voices.html">Voices</a> (the discourse collected around Europa).</p>
+    <div class="ctl" id="atlctl">
+      <button data-h="time">01 archive</button><button data-h="flyby">02 flyby</button><button data-h="scale">03 enlargement</button><button data-h="groups">04 groups</button><button data-h="read">05 reading</button>
+      <span class="sp"></span><button data-k="-1" aria-label="Previous step">↑</button><button data-k="1" aria-label="Next step">↓</button><a href="presentation/records.html#time">full screen ↗</a>
+    </div>
+    <p class="atlcap" id="atlcap"></p>
+    <p>The Atlas also keeps the pages used as working tools: <a href="atlas/#map">map</a> and <a href="atlas/#regions">regions</a> (frames placed on Europa by footprint and by named feature), <a href="atlas/fiction.html">Fiction</a> and <a href="atlas/voices.html">Voices</a> (the discourse collected around Europa).</p>
   </section>
 
   <section id="i">
@@ -170,12 +173,14 @@
 
   <section id="l">
     <span class="lbl">l  Links</span>
-    <p>Presentation (as shown at the final review): <a href="https://yinuoliuarch.github.io/cascade/">yinuoliuarch.github.io/cascade</a><br>
-    This submission copy: the same Atlas with the text above and at each tour step.<br>
+    <p>Presentation, film then records tour: <a href="presentation/">presentation/</a><br>
+    Film, 2 minutes: <a href="film/">film/</a><br>
+    Atlas, the research archive: <a href="atlas/">atlas/</a><br>
+    As presented on December 10, without the text column: <a href="https://yinuoliuarch.github.io/cascade/">yinuoliuarch.github.io/cascade</a><br>
     Final review slide deck: <span class="todo">[link]</span></p>
   </section>
 
-  <footer><a class="go" href="film.html">Start the proof of concept  →</a></footer>
+  <footer><a class="go" href="presentation/">Start the presentation  →</a></footer>
 </main>
 
 <aside id="viz" aria-hidden="true"><span class="cap"></span></aside>
@@ -211,14 +216,48 @@
   })();
 </script>
 
+<script>
+  // h: the records tour in a frame, driven from here
+  (() => {
+    const box = document.getElementById("atl"), fr = box.querySelector("iframe"), cap = document.getElementById("atlcap");
+    const C = {
+      time: "Archive. The 547 readable frames, in the order taken.",
+      flyby0: "By flyby. Each row is one close pass of Europa.",
+      flyby1: "NASA’s fifty press frames, masked in blue.",
+      scale: "Enlargement. As a frame grows, the phrase CLIP matches best drifts from science toward fiction.",
+      groups0: "Three groups: reused until today 16 · in NASA press only in the 1990s 34 · never in NASA press 497.",
+      groups1: "Qwen2.5-VL reads 144 of 547 frames as living (green), at about the same rate in all three groups.",
+      read1: "Sorted by reading: living / earthly surface / planet or moon. The sort is also a sort by distance (closest fifth 48% living, farthest 13%).",
+      zoom: "Close reading: the model’s answer, typed.",
+      read_end: "Someone, here, somewhere. NASA’s fifty press frames (blue) fall across all three readings."
+    };
+    const key = s => s.layout === "flyby" ? "flyby" + s.f : s.layout === "groups" ? "groups" + (s.r > 0 ? 1 : 0)
+      : s.layout === "read" ? (s.r >= 2 + s.F ? "read_end" : s.r >= 2 ? "zoom" : "read1") : s.layout;
+    const btns = [...document.querySelectorAll("#atlctl button")];
+    function on(s) {
+      cap.textContent = C[key(s)] || "";
+      btns.forEach(b => b.classList.toggle("on", b.dataset.h === s.layout));
+    }
+    fr.addEventListener("load", () => { try { fr.contentWindow.addEventListener("atlasstate", e => on(e.detail)); } catch (e) {} });
+    const live = v => { box.classList.toggle("live", v); if (v) fr.focus(); };
+    box.querySelector(".cover").addEventListener("click", () => live(true));
+    box.addEventListener("mouseleave", () => live(false));
+    btns.forEach(b => b.addEventListener("click", () => {
+      const w = fr.contentWindow; if (!w) return;
+      if (b.dataset.h) w.location.hash = b.dataset.h;
+      else w.dispatchEvent(new w.KeyboardEvent("keydown", { key: +b.dataset.k > 0 ? "ArrowDown" : "ArrowUp", bubbles: true }));
+    }));
+    cap.textContent = C.time;
+  })();
+</script>
+
 <nav id="panel" class="folded">
   <div class="row head"><span>Atlas</span><button id="fold" aria-label="Collapse panel">+</button></div>
   <div class="body">
     <a class="page current" href="statement.html" aria-current="page">Statement</a>
-    <a class="page" href="film.html">Film</a>
-    <a class="page" href="records.html">Records</a>
-    <a class="page" href="fiction.html">Fiction</a>
-    <a class="page" href="voices.html">Voices</a>
+    <a class="page" href="presentation/">Presentation</a>
+    <a class="page" href="film/">Film</a>
+    <a class="page" href="atlas/">Atlas</a>
   </div>
 </nav>
 <script>

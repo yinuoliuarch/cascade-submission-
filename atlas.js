@@ -289,7 +289,7 @@
   function setLayout(name, instant, keepLocks) {
     const prevLayout = layout;
     layout = name;
-    history.replaceState(null, "", "#" + name);
+    history.replaceState(null, "", location.pathname + location.search + "#" + name);
     document.querySelectorAll("#layouts button").forEach(b => b.classList.toggle("on", b.dataset.layout === name));
     const n = T.length, Lx = L[name];
     T.forEach(t => {

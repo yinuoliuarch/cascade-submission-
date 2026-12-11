@@ -28,6 +28,7 @@
   const W = () => Math.round(Math.min(360, Math.max(260, innerWidth * .24)));
   window.TEXT_W = W();
   let on = true; try { on = localStorage.getItem("atlasText") !== "off" } catch (e) {}
+  if (window.NOCAP) on = false;
   document.documentElement.classList.toggle("withtext", on);
   let box = null, last = null;
   function show(s) {
@@ -44,6 +45,7 @@
   addEventListener("atlasstate", e => show(e.detail));
   addEventListener("keydown", e => {
     if (e.key !== "t" || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || "")) return;
+    if (window.NOCAP) return;
     on = !on; try { localStorage.setItem("atlasText", on ? "on" : "off") } catch (err) {}
     document.body.classList.toggle("withtext", on); document.documentElement.classList.toggle("withtext", on);
     if (last) show(last);

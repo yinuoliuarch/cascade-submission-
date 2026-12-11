@@ -228,7 +228,7 @@
   function setState(name, instant) {
     const prevLayout = L[state];
     state = name;
-    history.replaceState(null, "", "#" + name);
+    history.replaceState(null, "", location.pathname + location.search + "#" + name);
     document.querySelectorAll("#states button").forEach(b => b.classList.toggle("on", b.dataset.state === name));
     const Lt = L[name], now = performance.now();
     const rank = new Map([...Lt.pos.entries()].sort((a, b) => (a[1][1] - b[1][1]) || (a[1][0] - b[1][0])).map(([i], n) => [i, n]));
