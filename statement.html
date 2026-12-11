@@ -129,7 +129,7 @@
     <p class="dmxkey"><i class="c s"></i> script (Yinuo with Claude, Python) <i class="c sh"></i> script, checked by hand <i class="c h"></i> by hand <i class="c m"></i> model · click a cell to download its table (.xlsx) <span id="dmxt"></span></p>
   </section>
 
-  <section id="j">
+  <section id="j" data-img="img/rd/poster.jpg?v=1" data-cap="Cascade poster, 24 × 36 in, 2026">
     <span class="lbl">j  Materials, sensors, algorithms</span>
     <p>The original sensor of the project is Galileo’s Solid State Imager, an 800 × 800 pixel CCD camera whose images reached Earth through the spacecraft’s tape recorder, its low-gain antenna and NASA’s Deep Space Network. The limits of this chain, a high-gain antenna that never opened and a downlink of about 160 bits per second at best, decided how many images exist at all. In this project, two pretrained models act as a second sensor that reads the archive again: CLIP ViT-B/32, which matches images with text, and Qwen2.5-VL-3B-Instruct, which describes an image in open language. Both run locally with fixed settings, so every reading can be repeated. The algorithms around them are kept simple and disclosed: pixel-feature matching (SIFT and RANSAC) to find which raw frames NASA published, word lists fixed before the test to code the answers, and rank correlation and permutation tests to compare the readings with distance and with NASA’s selection. The Atlas is written in Python and JavaScript and runs in a browser, and the film and poster were made in Blender. For the installation in spring, the materials extend to a tablet-controlled projection and printed surfaces of Europa.</p>
   </section>
