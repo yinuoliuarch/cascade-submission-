@@ -89,3 +89,4 @@ html, body { overflow: auto; height: auto; }
 /* wide sections share the text's left edge (7vw) and stay centred */
 #st > section#g, #st > section#h { width: 86vw; margin-left: 7vw; margin-right: 7vw; }
 @media (max-width: 900px) { #st > section#g, #st > section#h, #st > section#e { width: auto; margin: 0 22px; } }
+#st dl.refs dt a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
