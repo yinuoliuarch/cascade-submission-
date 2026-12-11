@@ -1,0 +1,14 @@
+/* Final-submission copy only: the text column beside the Records tour (captions.js) */
+#note { position: fixed; right: 0; top: 0; bottom: 0; width: var(--textw, 320px); box-sizing: border-box; z-index: 25;
+  padding: 7vh 28px 40px 22px; overflow-y: auto; background: var(--ground); border-left: 1px solid #e4e4df; }
+#note[hidden] { display: none; }
+#note .lbl { display: inline-block; margin-bottom: 18px; font: 10px/1 "SF Mono", Menlo, monospace; letter-spacing: .06em;
+  text-transform: uppercase; background: var(--ink); color: var(--ground); padding: 3px 5px 2px; }
+#note p { font: 13.5px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); margin: 0 0 1em; }
+#note p + p { color: #55554f; }
+#note .hint { display: block; margin-top: 22px; font: 9.5px/1.5 "SF Mono", Menlo, monospace; color: var(--mute); letter-spacing: .04em; }
+#note .hint a { color: inherit; }
+#note.in > * { animation: notein .6s ease both; }
+@keyframes notein { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+body.withtext #zoomview { right: var(--textw, 320px); }
+body.withtext > span[style*="position:fixed;right:14px"] { right: calc(var(--textw, 320px) + 14px) !important; }
