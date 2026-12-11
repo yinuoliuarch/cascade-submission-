@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Statement — Cascade: Anatomy of an Elsewhere</title>
 <link rel="stylesheet" href="atlas.css?v=1211a">
-<link rel="stylesheet" href="statement.css?v=1211f">
+<link rel="stylesheet" href="statement.css?v=1211g">
 </head>
 <body>
 <main id="st">
@@ -198,12 +198,16 @@
       let src = s.dataset.img;
       if (!src) { const i = secs.indexOf(s); for (let j = i; j >= 0 && !src; j--) src = secs[j].dataset.img; }   // Europa stays to the end
       const cp = secs.slice(0, secs.indexOf(s) + 1).reverse().find(x => x.dataset.img);
-      viz.classList.toggle("off", !src || s.classList.contains("wide"));
+      viz.classList.toggle("nosrc", !src);
       Object.entries(imgs).forEach(([k, i]) => i.classList.toggle("on", k === src));
       if (src && cp) cap.textContent = cp.dataset.cap || "";
     };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target); }), { rootMargin: "-45% 0px -50% 0px" });
     secs.forEach(s => io.observe(s));
+    // fade the image out before a full-width section reaches it, so nothing slides over Europa
+    const wides = new Set();
+    const wo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? wides.add(e.target) : wides.delete(e.target)); viz.classList.toggle("off", wides.size > 0); }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll("#st > section.wide").forEach(s => wo.observe(s));
     show(secs[0]);
   })();
 </script>

@@ -55,13 +55,13 @@ html, body { overflow: auto; height: auto; }
 }
 #st figure.sysimg { margin: 0; } #st figure.sysimg img { display: block; width: 100%; max-width: 1080px; height: auto; }
 /* right column: images that fade in with the section in view */
-#viz { position: fixed; right: 1vw; top: 7vh; bottom: 7vh; width: 52vw; z-index: 0; pointer-events: none; transition: opacity .6s; }
-#viz.off { opacity: 0; }
+#viz { position: fixed; right: 1vw; top: 7vh; bottom: 7vh; width: 52vw; z-index: 0; pointer-events: none; transition: opacity .5s; }
+#viz.off, #viz.nosrc { opacity: 0; }
 #viz img { position: absolute; inset: 0 0 22px 0; width: 100%; height: calc(100% - 22px); object-fit: contain; opacity: 0; transition: opacity .9s ease; }
 #viz img.on { opacity: 1; }
 #viz img[src*="brief_halftone"] { opacity: 0; } #viz img[src*="brief_halftone"].on { opacity: .45; }
 #viz .cap { position: absolute; left: 0; right: 0; bottom: 0; text-align: right; font: 9.5px/1.3 "SF Mono", Menlo, monospace; color: var(--mute); letter-spacing: .03em; }
-#st > section.wide { position: relative; z-index: 1; background: var(--ground); }
+#st > section.wide { position: relative; z-index: 1; }
 #st img.inl { display: block; width: 100%; margin: 0 0 18px; }
 @media (max-width: 900px) { #viz { display: none; } }
 #st > section#e { width: 86vw; }
