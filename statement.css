@@ -86,3 +86,6 @@ html, body { overflow: auto; height: auto; }
 #st figure.filmbox video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 #st figure.filmbox figcaption a { color: inherit; }
 #st .lbl.sub { background: none; color: var(--ink); padding: 0; margin: 0 0 0; font-size: 10px; }
+/* wide sections share the text's left edge (7vw) and stay centred */
+#st > section#g, #st > section#h { width: 86vw; margin-left: 7vw; margin-right: 7vw; }
+@media (max-width: 900px) { #st > section#g, #st > section#h, #st > section#e { width: auto; margin: 0 22px; } }
