@@ -55,3 +55,4 @@ html, body { overflow: auto; height: auto; }
   #st ol.board, #st ol.board + h3 + ol.board { grid-template-columns: 1fr 1fr; }
   #st .myth { display: none; }
 }
+#st figure.sysimg { margin: 0; } #st figure.sysimg img { display: block; width: 100%; max-width: 1080px; height: auto; }

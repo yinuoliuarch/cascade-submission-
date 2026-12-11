@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Statement — Cascade: Anatomy of an Elsewhere</title>
 <link rel="stylesheet" href="atlas.css?v=1211a">
-<link rel="stylesheet" href="statement.css?v=1211a">
+<link rel="stylesheet" href="statement.css?v=1211b">
 </head>
 <body>
 <main id="st">
@@ -53,27 +53,7 @@
 
   <section id="e" class="wide">
     <span class="lbl">e  System diagram</span>
-    <div class="sys">
-      <div class="col">
-        <span class="h">A  The cascade it studies</span>
-        <div class="node"><i>01</i>Europa<small>a distant place</small></div><div class="ar">↓ light</div>
-        <div class="node"><i>02</i>Sensor<small>Galileo SSI camera, tape, antenna, DSN · 1996–2003</small></div><div class="ar">↓ record</div>
-        <div class="node"><i>03</i>Comparator<small>archive, papers, models, research</small></div><div class="ar">↓ evidence</div>
-        <div class="node"><i>04</i>Actuator<small>press, fiction, conversation</small></div><div class="ar">↓ story</div>
-        <div class="node"><i>05</i>Environment<small>attention, funding, the next mission</small></div>
-        <div class="loop">↺ next sensor: Europa Clipper, 2030</div>
-      </div>
-      <div class="col">
-        <span class="h">B  How the project reads it</span>
-        <div class="node in"><i>in</i>Sources<small>PDS: 547 readable frames · NASA press images: 50 matched frames · OpenAlex: 4,346 papers · public discourse: 100+ items · historical archive, 1610 →</small></div><div class="ar">↓</div>
-        <div class="node"><i>process</i>Python pipeline<small>download, clean, geometry, press matching, DuckDB index</small></div><div class="ar">↓</div>
-        <div class="node acc"><i>read</i>Machine readers<small>CLIP: enlargement × 20 phrases · Qwen2.5-VL: open description × 547</small></div><div class="ar">↓</div>
-        <div class="node"><i>relate</i>Relations<small>reading × distance · reading × NASA selection · voice × enlargement</small></div><div class="ar">↓</div>
-        <div class="node out"><i>out</i>Atlas · Film · Poster · Installation<small>web tour of the records · 2-minute Blender film · 24 × 36 in poster · spring: iPad + projection</small></div>
-        <div class="loop">↺ the readings are part of the cascade they study</div>
-      </div>
-    </div>
-    <figure class="pic narrow"><img src="present/diagram.jpg" alt="System diagram as printed on the poster"><figcaption>The same diagram as printed on the poster.</figcaption></figure>
+    <figure class="sysimg"><img src="img/system_diagram.svg" alt="System diagram. A, the cascade it studies: Europa, a distant place, read by a sensor (Galileo, 1996–2003), a comparator (papers, models, research), an actuator (press, fiction, conversation) and an environment (attention, funding, the next mission), which loops back to the next sensor, Europa Clipper. B, how the project reads it: sources (Planetary Data System, OpenAlex, NASA press images, public discourse, history archive), processing (Python pipeline, image processing, machine reading, relations) and outputs (Atlas, film, poster, installation). The empty-set sign stands for Europa, the source every record refers to and the one thing no record contains."></figure>
   </section>
 
   <section id="f">
