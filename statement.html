@@ -195,10 +195,12 @@
     let cur = null;
     const show = s => {
       if (s === cur) return; cur = s;
-      const src = s.dataset.img;
+      let src = s.dataset.img;
+      if (!src) { const i = secs.indexOf(s); for (let j = i; j >= 0 && !src; j--) src = secs[j].dataset.img; }   // Europa stays to the end
+      const cp = secs.slice(0, secs.indexOf(s) + 1).reverse().find(x => x.dataset.img);
       viz.classList.toggle("off", !src || s.classList.contains("wide"));
       Object.entries(imgs).forEach(([k, i]) => i.classList.toggle("on", k === src));
-      if (src) cap.textContent = s.dataset.cap || "";
+      if (src && cp) cap.textContent = cp.dataset.cap || "";
     };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target); }), { rootMargin: "-45% 0px -50% 0px" });
     secs.forEach(s => io.observe(s));
